@@ -12,7 +12,7 @@
 
   <style>
     /* ============================================================
-       PALETA VISUAL (ajusta aquí si ADELID usa algún otro acento)
+       PALETA VISUAL ADELID EDITORIAL
        ============================================================ */
     :root {
       --bg-main: #000000;
@@ -43,40 +43,40 @@
       background-color: var(--bg-main);
       color: var(--text-primary);
       font-family: var(--font-body);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
-      padding: 24px 16px 64px;
+      padding: 22px 16px 56px;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1220px;
       margin: 0 auto;
     }
 
     /* Header */
     .header {
       text-align: center;
-      margin-bottom: 28px;
-      padding-bottom: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .brand-tag {
       display: inline-block;
       font-family: var(--font-display);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--accent);
       border: 1px solid var(--accent);
-      padding: 4px 12px;
+      padding: 3px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .header h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-size: clamp(1.8rem, 3.8vw, 2.6rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -86,9 +86,9 @@
 
     .header p {
       color: var(--text-secondary);
-      font-size: 0.95rem;
-      max-width: 640px;
-      margin: 10px auto 0;
+      font-size: 0.92rem;
+      max-width: 620px;
+      margin: 8px auto 0;
     }
 
     /* Panel de búsqueda y filtros */
@@ -96,11 +96,11 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 22px;
+      padding: 16px;
+      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .search-row {
@@ -115,9 +115,9 @@
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 13px 44px 13px 16px;
+      padding: 12px 42px 12px 15px;
       font-family: var(--font-body);
-      font-size: 1rem;
+      font-size: 0.96rem;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
@@ -129,13 +129,13 @@
 
     .clear-btn {
       position: absolute;
-      right: 12px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       cursor: pointer;
       display: none;
       padding: 4px 8px;
@@ -145,18 +145,18 @@
 
     .filters-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .filter-group label {
       display: block;
       font-family: var(--font-display);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .filter-select {
@@ -165,9 +165,9 @@
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 10px;
       font-family: var(--font-body);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
@@ -183,17 +183,36 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
-      font-size: 0.88rem;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
       color: var(--text-secondary);
     }
 
     .meta-count strong {
       color: var(--accent);
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1rem;
       letter-spacing: 0.5px;
     }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reset-link {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      cursor: pointer;
+      display: none;
+    }
+
+    .reset-link:hover { color: var(--accent-hover); }
 
     .demo-banner {
       background: var(--accent-soft);
@@ -202,15 +221,15 @@
       padding: 10px 14px;
       border-radius: 8px;
       font-size: 0.84rem;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: none;
     }
 
-    /* Grid de resultados */
+    /* Grid compacto: 4 tarjetas por fila en escritorio */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .card {
@@ -220,7 +239,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
       cursor: pointer;
     }
 
@@ -230,9 +249,9 @@
       background: var(--bg-surface-hover);
     }
 
-    /* Portada o portada tipográfica automática */
+    /* Cabecera visual / portada compacta */
     .cover-wrap {
-      height: 190px;
+      height: 124px;
       background: #080808;
       border-bottom: 1px solid var(--border-subtle);
       position: relative;
@@ -248,55 +267,82 @@
       object-fit: cover;
     }
 
+    /* Portada minimalista cuando no hay foto (sin duplicar título/autor) */
     .typo-cover {
       width: 100%;
       height: 100%;
-      padding: 20px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(145deg, #161616 0%, #050505 100%);
-      border-left: 5px solid var(--accent);
-    }
-
-    .typo-cover .typo-area {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .typo-cover .typo-title {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.2;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+      background: linear-gradient(145deg, #171717 0%, #050505 100%);
+      border-left: 4px solid var(--accent);
+      position: relative;
       overflow: hidden;
     }
 
-    .typo-cover .typo-author {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
+    .typo-watermark {
+      position: absolute;
+      right: 10px;
+      bottom: -14px;
+      font-family: var(--font-display);
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(234, 165, 2, 0.09);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .typo-area {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-right: 84px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .typo-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .typo-id {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+    }
+
+    .typo-editorial {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-pill {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       font-family: var(--font-display);
-      font-size: 0.72rem;
-      letter-spacing: 0.8px;
+      font-size: 0.66rem;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 600;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       border: 1px solid currentColor;
+      z-index: 2;
     }
 
     .status-disponible { color: var(--status-ok); }
@@ -304,55 +350,49 @@
     .status-otro { color: var(--text-muted); }
 
     .card-body {
-      padding: 16px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 8px;
-    }
-
-    .card-meta-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .id-badge {
-      font-family: var(--font-display);
-      color: var(--accent);
-      letter-spacing: 0.8px;
-      font-size: 0.82rem;
+      gap: 6px;
     }
 
     .card-title {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--text-primary);
-      line-height: 1.25;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.44em;
     }
 
     .card-author {
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tags-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
+      gap: 5px;
+      margin-top: 2px;
     }
 
     .tag {
-      font-size: 0.74rem;
-      padding: 3px 8px;
-      border-radius: 5px;
+      font-size: 0.69rem;
+      padding: 2px 7px;
+      border-radius: 4px;
       background: #1d1d1d;
       color: var(--text-secondary);
       border: 1px solid #2c2c2c;
+      white-space: nowrap;
     }
 
     .tag-accent {
@@ -364,22 +404,24 @@
 
     .card-footer {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
 
     .price {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--accent);
+      white-space: nowrap;
     }
 
     .price small {
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       font-weight: 400;
       color: var(--text-secondary);
     }
@@ -387,15 +429,16 @@
     .btn-detail {
       font-family: var(--font-display);
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-size: 0.8rem;
+      letter-spacing: 0.7px;
+      font-size: 0.73rem;
       background: transparent;
       color: var(--text-primary);
       border: 1px solid var(--accent);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 6px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
     }
 
     .card:hover .btn-detail {
@@ -404,10 +447,72 @@
       font-weight: 600;
     }
 
+    /* Paginación estilo Google */
+    .pagination-wrap {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .page-btn:hover:not(:disabled):not(.active) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000000;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-ellipsis {
+      color: var(--text-muted);
+      padding: 0 4px;
+      font-family: var(--font-display);
+      user-select: none;
+    }
+
+    .pagination-info {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
     /* Estados vacío / cargando */
     .state-box {
       text-align: center;
-      padding: 48px 20px;
+      padding: 46px 20px;
       background: var(--bg-surface);
       border: 1px dashed var(--border-subtle);
       border-radius: var(--radius);
@@ -421,11 +526,15 @@
       margin-bottom: 8px;
     }
 
+    .state-box .btn-outline {
+      margin-top: 14px;
+    }
+
     /* Modal de ficha del libro */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
@@ -439,7 +548,7 @@
       background: #101010;
       border: 1px solid var(--accent);
       border-radius: 12px;
-      max-width: 680px;
+      max-width: 700px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -457,7 +566,7 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
     }
 
@@ -466,19 +575,42 @@
       color: var(--accent);
     }
 
+    .modal-header-flex {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      padding-right: 34px;
+    }
+
+    .modal-cover {
+      width: 96px;
+      height: 136px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      background: #080808;
+    }
+
+    .id-badge {
+      font-family: var(--font-display);
+      color: var(--accent);
+      letter-spacing: 0.8px;
+      font-size: 0.82rem;
+    }
+
     .modal h2 {
       font-family: var(--font-display);
       color: var(--accent);
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       line-height: 1.2;
-      padding-right: 36px;
-      margin-bottom: 6px;
+      margin: 4px 0 6px;
     }
 
     .modal-sub {
       color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
+      font-size: 0.94rem;
     }
 
     .specs-grid {
@@ -489,12 +621,12 @@
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .spec-item span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--text-muted);
@@ -502,7 +634,7 @@
     }
 
     .spec-item strong {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-primary);
       font-weight: 600;
     }
@@ -511,26 +643,33 @@
       font-family: var(--font-display);
       color: var(--accent);
       text-transform: uppercase;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       letter-spacing: 1px;
       margin: 14px 0 6px;
     }
 
     .modal-text {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
       white-space: pre-line;
     }
 
     .modal-actions {
-      margin-top: 22px;
+      margin-top: 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
       border-top: 1px solid var(--border-subtle);
       padding-top: 16px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
     .btn-primary {
@@ -539,11 +678,11 @@
       font-family: var(--font-display);
       text-transform: uppercase;
       letter-spacing: 1px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       background: var(--accent);
       color: #000000;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
       border: none;
       cursor: pointer;
@@ -552,10 +691,43 @@
 
     .btn-primary:hover { background: var(--accent-hover); }
 
-    @media (max-width: 520px) {
-      body { padding: 16px 12px 48px; }
-      .controls { padding: 14px; }
+    .btn-outline {
+      display: inline-block;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 0.84rem;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Responsivo */
+    @media (max-width: 1040px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filters-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 740px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px 44px; }
+      .controls { padding: 12px; }
+      .filters-row { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
       .modal { padding: 18px; }
+      .modal-header-flex { flex-direction: column; }
     }
   </style>
 </head>
@@ -571,7 +743,7 @@
       <strong>Modo vista previa:</strong> aún no has pegado tu enlace CSV de Google Sheets en <code>CONFIG.SHEET_CSV_URL</code>. Se muestran ejemplares de prueba.
     </div>
 
-    <section class="controls" aria-label="Filtros del catálogo">
+    <section class="controls" id="controlsAnchor" aria-label="Filtros del catálogo">
       <div class="search-row">
         <input
           type="text"
@@ -610,15 +782,29 @@
             <option value="Prestado">Prestados actualmente</option>
           </select>
         </div>
+
+        <div class="filter-group">
+          <label for="sortFilter">Ordenar por</label>
+          <select id="sortFilter" class="filter-select">
+            <option value="recent">Más recientes primero</option>
+            <option value="title">Título (A–Z)</option>
+            <option value="price_asc">Precio: menor a mayor</option>
+            <option value="price_desc">Precio: mayor a menor</option>
+          </select>
+        </div>
       </div>
     </section>
 
     <div class="meta-bar">
       <div class="meta-count" id="resultCount">Cargando catálogo...</div>
-      <div id="syncInfo"></div>
+      <div class="meta-right">
+        <button type="button" id="resetFiltersBtn" class="reset-link">Restablecer filtros</button>
+        <div id="syncInfo"></div>
+      </div>
     </div>
 
     <main id="resultsContainer"></main>
+    <nav id="paginationContainer" class="pagination-wrap" aria-label="Paginación del catálogo"></nav>
   </div>
 
   <!-- Modal detalle -->
@@ -636,16 +822,20 @@
     const CONFIG = {
       SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTMIT1QsURQcS1kbIusXGSDIHK5FTr1pFg9jL3l9LA0VIRKCUgEanvNJhl1GXKs-hLEBAMTwsu_e7dO/pub?gid=1535196722&single=true&output=csv",
 
-      // 2. Tu WhatsApp con código de país (52 + 10 dígitos en México) para consultas rápidas
+      // Tu WhatsApp con código de país (52 + 10 dígitos en México)
       WHATSAPP_NUMBER: "523311971887",
 
-      // 3. Mostrar solo libros disponibles por defecto al abrir
-      ONLY_AVAILABLE_DEFAULT: true
+      // Mostrar solo libros disponibles por defecto al abrir
+      ONLY_AVAILABLE_DEFAULT: true,
+
+      // Cuántos libros mostrar por página (12 = 3 filas de 4; puedes usar 16 o 20)
+      ITEMS_PER_PAGE: 12
     };
 
     /* Datos de respaldo únicamente si SHEET_CSV_URL está vacío */
     const DEMO_BOOKS = [
       {
+        _index: 0,
         ID_Ejemplar: "ADE-0001",
         ISBN: "9786071428509",
         Titulo: "Corazón Diario de un niño",
@@ -661,37 +851,25 @@
         Precio_Venta_Final: "90",
         URL_Portada: "",
         Resena_Curatorial: "Un pequeño que cursa el tercer grado en una escuela municipal escribe en su diario sus alegrías y tristezas, la vida de sus compañeros y las lecciones sobre el respeto y la amistad."
-      },
-      {
-        ID_Ejemplar: "ADE-0002",
-        ISBN: "9786078542963",
-        Titulo: "20 mil leguas de viaje submarino",
-        Autor: "Julio Verne",
-        Editorial: "Delfín",
-        Anio_Edicion: "2022",
-        Area_Principal: "Literatura",
-        Subtema_o_Dewey: "800 - Literatura",
-        Estado_Fisico: "Como nuevo",
-        Notas_Fisicas: "Detalles mínimos de sobreposición.",
-        Modalidad: "Venta / Membresía",
-        Estatus: "Disponible",
-        Precio_Venta_Final: "40",
-        URL_Portada: "",
-        Resena_Curatorial: "El profesor Aronnax se lanza tras la pista de un temible monstruo marino junto al arponero Ned y su ayudante Consejo."
       }
     ];
 
     let allBooks = [];
+    let currentPage = 1;
 
     const els = {
+      controlsAnchor: document.getElementById("controlsAnchor"),
       searchInput: document.getElementById("searchInput"),
       clearSearch: document.getElementById("clearSearch"),
       areaFilter: document.getElementById("areaFilter"),
       modalidadFilter: document.getElementById("modalidadFilter"),
       estatusFilter: document.getElementById("estatusFilter"),
+      sortFilter: document.getElementById("sortFilter"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
       resultCount: document.getElementById("resultCount"),
       syncInfo: document.getElementById("syncInfo"),
       resultsContainer: document.getElementById("resultsContainer"),
+      paginationContainer: document.getElementById("paginationContainer"),
       demoBanner: document.getElementById("demoBanner"),
       modalBackdrop: document.getElementById("modalBackdrop"),
       modalContent: document.getElementById("modalContent"),
@@ -714,6 +892,13 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function parseNumericPrice(book) {
+      const mod = normalizeText(book.Modalidad);
+      if (mod === "membresia" || mod === "estante libre") return null;
+      const num = parseFloat(String(book.Precio_Venta_Final || "").replace(/[^0-9.]/g, ""));
+      return !isNaN(num) && num > 0 ? num : null;
     }
 
     /* Parser CSV robusto (soporta comas, comillas y saltos de línea en reseñas) */
@@ -771,12 +956,11 @@
       return rows
         .slice(1)
         .filter((r) => r.some((val) => val !== ""))
-        .map((r) => {
-          const obj = {};
-          headers.forEach((h, idx) => {
-            obj[h] = r[idx] !== undefined ? r[idx] : "";
+        .map((r, idx) => {
+          const obj = { _index: idx };
+          headers.forEach((h, colIdx) => {
+            obj[h] = r[colIdx] !== undefined ? r[colIdx] : "";
           });
-          // Si viene de CATALOGO_WEB (sin columna Estatus), asumimos Disponible
           if (!obj.Estatus) obj.Estatus = "Disponible";
           return obj;
         })
@@ -785,10 +969,10 @@
 
     function formatPrice(book) {
       const mod = normalizeText(book.Modalidad);
-      if (mod === "membresia") return "Solo Membresía";
+      if (mod === "membresia") return "Membresía";
       if (mod === "estante libre") return "Estante Libre";
-      const num = parseFloat(String(book.Precio_Venta_Final || "").replace(/[^0-9.]/g, ""));
-      if (!isNaN(num) && num > 0) {
+      const num = parseNumericPrice(book);
+      if (num !== null) {
         return `$${num.toLocaleString("es-MX")} <small>MXN</small>`;
       }
       return "Consultar";
@@ -814,13 +998,12 @@
       });
     }
 
-    function renderBooks() {
+    function getFilteredAndSortedBooks() {
       const query = normalizeText(els.searchInput.value);
       const area = els.areaFilter.value;
       const modalidad = els.modalidadFilter.value;
       const estatus = els.estatusFilter.value;
-
-      els.clearSearch.style.display = els.searchInput.value ? "block" : "none";
+      const sortBy = els.sortFilter.value;
 
       const filtered = allBooks.filter((book) => {
         if (area && book.Area_Principal !== area) return false;
@@ -845,36 +1028,179 @@
         return true;
       });
 
-      els.resultCount.innerHTML = `Mostrando <strong>${filtered.length}</strong> de <strong>${allBooks.length}</strong> ejemplares`;
+      const sorted = [...filtered];
+      if (sortBy === "recent") {
+        sorted.sort((a, b) => b._index - a._index);
+      } else if (sortBy === "title") {
+        sorted.sort((a, b) => String(a.Titulo || "").localeCompare(String(b.Titulo || ""), "es", { sensitivity: "base" }));
+      } else if (sortBy === "price_asc") {
+        sorted.sort((a, b) => {
+          const pa = parseNumericPrice(a);
+          const pb = parseNumericPrice(b);
+          if (pa === null && pb === null) return 0;
+          if (pa === null) return 1;
+          if (pb === null) return -1;
+          return pa - pb;
+        });
+      } else if (sortBy === "price_desc") {
+        sorted.sort((a, b) => {
+          const pa = parseNumericPrice(a);
+          const pb = parseNumericPrice(b);
+          if (pa === null && pb === null) return 0;
+          if (pa === null) return 1;
+          if (pb === null) return -1;
+          return pb - pa;
+        });
+      }
 
-      if (filtered.length === 0) {
+      return sorted;
+    }
+
+    /* Genera secuencia compacta de páginas tipo Google: [1, '...', 4, 5, 6, '...', 18] */
+    function getPaginationRange(current, total) {
+      if (total <= 7) {
+        return Array.from({ length: total }, (_, i) => i + 1);
+      }
+      const pages = [1];
+      let start = Math.max(2, current - 1);
+      let end = Math.min(total - 1, current + 1);
+
+      if (current <= 3) {
+        start = 2;
+        end = 4;
+      } else if (current >= total - 2) {
+        start = total - 3;
+        end = total - 1;
+      }
+
+      if (start > 2) pages.push("...");
+      for (let i = start; i <= end; i++) pages.push(i);
+      if (end < total - 1) pages.push("...");
+      pages.push(total);
+      return pages;
+    }
+
+    function renderPagination(totalItems, totalPages) {
+      if (totalPages <= 1) {
+        els.paginationContainer.innerHTML = "";
+        return;
+      }
+
+      const range = getPaginationRange(currentPage, totalPages);
+      const buttonsHtml = range
+        .map((item) => {
+          if (item === "...") {
+            return `<span class="page-ellipsis">…</span>`;
+          }
+          const activeClass = item === currentPage ? "active" : "";
+          return `<button type="button" class="page-btn ${activeClass}" data-page="${item}" aria-label="Página ${item}">${item}</button>`;
+        })
+        .join("");
+
+      els.paginationContainer.innerHTML = `
+        <div class="pagination">
+          <button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>← Anterior</button>
+          ${buttonsHtml}
+          <button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Siguiente →</button>
+        </div>
+        <div class="pagination-info">Página ${currentPage} de ${totalPages} (${totalItems} ejemplares encontrados)</div>
+      `;
+
+      els.paginationContainer.querySelectorAll("button[data-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = parseInt(btn.dataset.page, 10);
+          if (!isNaN(target) && target >= 1 && target <= totalPages && target !== currentPage) {
+            currentPage = target;
+            renderBooks(false);
+            els.controlsAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    }
+
+    function resetAllFilters() {
+      els.searchInput.value = "";
+      els.areaFilter.value = "";
+      els.modalidadFilter.value = "";
+      els.estatusFilter.value = CONFIG.ONLY_AVAILABLE_DEFAULT ? "Disponible" : "";
+      els.sortFilter.value = "recent";
+      renderBooks(true);
+    }
+
+    function buildTypoCoverHtml(book) {
+      const safeId = escapeHtml(book.ID_Ejemplar || "SIN-ID");
+      const safeArea = escapeHtml(book.Area_Principal || "General");
+      const editorialInfo = [book.Editorial, book.Anio_Edicion].filter(Boolean).join(" • ");
+      const initial = escapeHtml((book.Titulo || "A").trim().charAt(0).toUpperCase());
+
+      return `
+        <div class="typo-cover">
+          <div class="typo-area">${safeArea}</div>
+          <div class="typo-bottom">
+            <span class="typo-id">${safeId}</span>
+            <span class="typo-editorial">${escapeHtml(editorialInfo || "ADELID Editorial")}</span>
+          </div>
+          <div class="typo-watermark" aria-hidden="true">${initial}</div>
+        </div>
+      `;
+    }
+
+    function renderBooks(resetPage = true) {
+      if (resetPage) currentPage = 1;
+
+      const filtered = getFilteredAndSortedBooks();
+      const totalItems = filtered.length;
+      const perPage = Math.max(1, CONFIG.ITEMS_PER_PAGE || 12);
+      const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      els.clearSearch.style.display = els.searchInput.value ? "block" : "none";
+
+      const defaultStatus = CONFIG.ONLY_AVAILABLE_DEFAULT ? "Disponible" : "";
+      const hasActiveFilters =
+        els.searchInput.value.trim() !== "" ||
+        els.areaFilter.value !== "" ||
+        els.modalidadFilter.value !== "" ||
+        els.estatusFilter.value !== defaultStatus;
+      els.resetFiltersBtn.style.display = hasActiveFilters ? "inline" : "none";
+
+      if (totalItems === 0) {
+        els.resultCount.innerHTML = `Mostrando <strong>0</strong> de <strong>${allBooks.length}</strong> ejemplares`;
+        els.paginationContainer.innerHTML = "";
         els.resultsContainer.innerHTML = `
           <div class="state-box">
             <h3>Sin coincidencias</h3>
             <p>No encontramos ejemplares con esos filtros. Prueba con otro autor, título o cambia la disponibilidad.</p>
+            <button type="button" class="btn-outline" id="emptyResetBtn">Mostrar catálogo completo</button>
           </div>
         `;
+        const emptyResetBtn = document.getElementById("emptyResetBtn");
+        if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAllFilters);
         return;
       }
 
-      const cardsHtml = filtered
+      const startIdx = (currentPage - 1) * perPage;
+      const endIdx = Math.min(startIdx + perPage, totalItems);
+      const pageBooks = filtered.slice(startIdx, endIdx);
+
+      els.resultCount.innerHTML =
+        totalPages > 1
+          ? `Mostrando <strong>${startIdx + 1}–${endIdx}</strong> de <strong>${totalItems}</strong> resultados`
+          : `Mostrando <strong>${totalItems}</strong> de <strong>${allBooks.length}</strong> ejemplares`;
+
+      const cardsHtml = pageBooks
         .map((book) => {
           const safeId = escapeHtml(book.ID_Ejemplar || "SIN-ID");
           const safeTitle = escapeHtml(book.Titulo);
           const safeAuthor = escapeHtml(book.Autor || "Autor no especificado");
-          const safeArea = escapeHtml(book.Area_Principal || "General");
           const safeStatus = escapeHtml(book.Estatus || "Disponible");
           const safeMod = escapeHtml(book.Modalidad || "Catálogo");
           const safeCond = escapeHtml(book.Estado_Fisico || "");
           const hasCover = book.URL_Portada && /^https?:\/\//i.test(book.URL_Portada);
 
           const coverBlock = hasCover
-            ? `<img src="${escapeHtml(book.URL_Portada)}" alt="Portada de ${safeTitle}" loading="lazy" />`
-            : `<div class="typo-cover">
-                 <div class="typo-area">${safeArea}</div>
-                 <div class="typo-title">${safeTitle}</div>
-                 <div class="typo-author">${safeAuthor}</div>
-               </div>`;
+            ? `<img src="${escapeHtml(book.URL_Portada)}" alt="Portada de ${safeTitle}" loading="lazy" data-fallback-id="${safeId}" />`
+            : buildTypoCoverHtml(book);
 
           return `
             <article class="card" data-id="${safeId}" tabindex="0">
@@ -883,20 +1209,15 @@
                 <span class="status-pill ${getStatusClass(book.Estatus)}">${safeStatus}</span>
               </div>
               <div class="card-body">
-                <div class="card-meta-top">
-                  <span class="id-badge">${safeId}</span>
-                  <span>${escapeHtml(book.Editorial || "")}${book.Anio_Edicion ? " • " + escapeHtml(book.Anio_Edicion) : ""}</span>
-                </div>
-                <h2 class="card-title">${safeTitle}</h2>
-                <div class="card-author">${safeAuthor}</div>
+                <h2 class="card-title" title="${safeTitle}">${safeTitle}</h2>
+                <div class="card-author" title="${safeAuthor}">${safeAuthor}</div>
                 <div class="tags-row">
                   <span class="tag tag-accent">${safeMod}</span>
-                  <span class="tag">${safeArea}</span>
                   ${safeCond ? `<span class="tag">${safeCond}</span>` : ""}
                 </div>
                 <div class="card-footer">
                   <div class="price">${formatPrice(book)}</div>
-                  <button type="button" class="btn-detail">Ver ficha</button>
+                  <button type="button" class="btn-detail">Ficha</button>
                 </div>
               </div>
             </article>
@@ -905,6 +1226,18 @@
         .join("");
 
       els.resultsContainer.innerHTML = `<div class="grid">${cardsHtml}</div>`;
+
+      /* Respaldo automático si falla alguna URL de imagen */
+      els.resultsContainer.querySelectorAll("img[data-fallback-id]").forEach((img) => {
+        img.addEventListener("error", () => {
+          const found = allBooks.find((b) => (b.ID_Ejemplar || "SIN-ID") === img.dataset.fallbackId);
+          if (found && img.parentElement) {
+            const temp = document.createElement("div");
+            temp.innerHTML = buildTypoCoverHtml(found).trim();
+            img.replaceWith(temp.firstElementChild);
+          }
+        });
+      });
 
       document.querySelectorAll(".card").forEach((card) => {
         const open = () => {
@@ -919,6 +1252,8 @@
           }
         });
       });
+
+      renderPagination(totalItems, totalPages);
     }
 
     function openModal(book) {
@@ -926,11 +1261,18 @@
         `Hola ADELID Editorial, me interesa el ejemplar ${book.ID_Ejemplar} ("${book.Titulo}") en modalidad ${book.Modalidad}. ¿Sigue disponible?`
       );
       const waUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${msg}`;
+      const hasCover = book.URL_Portada && /^https?:\/\//i.test(book.URL_Portada);
+      const shareUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(book.ID_Ejemplar || "")}`;
 
       els.modalContent.innerHTML = `
-        <span class="id-badge">${escapeHtml(book.ID_Ejemplar)} • ${escapeHtml(book.Estatus || "Disponible")}</span>
-        <h2 id="modalTitle">${escapeHtml(book.Titulo)}</h2>
-        <div class="modal-sub">${escapeHtml(book.Autor || "Autor no especificado")}</div>
+        <div class="modal-header-flex">
+          ${hasCover ? `<img class="modal-cover" src="${escapeHtml(book.URL_Portada)}" alt="Portada de ${escapeHtml(book.Titulo)}" onerror="this.style.display='none'" />` : ""}
+          <div>
+            <span class="id-badge">${escapeHtml(book.ID_Ejemplar)} • ${escapeHtml(book.Estatus || "Disponible")}</span>
+            <h2 id="modalTitle">${escapeHtml(book.Titulo)}</h2>
+            <div class="modal-sub">${escapeHtml(book.Autor || "Autor no especificado")}</div>
+          </div>
+        </div>
 
         <div class="specs-grid">
           <div class="spec-item"><span>Área</span><strong>${escapeHtml(book.Area_Principal || "—")}</strong></div>
@@ -955,11 +1297,28 @@
 
         <div class="modal-actions">
           <div class="price">${formatPrice(book)}</div>
-          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            Solicitar por WhatsApp
-          </a>
+          <div class="modal-buttons">
+            <button type="button" id="copyLinkBtn" class="btn-outline">Copiar enlace</button>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              Solicitar por WhatsApp
+            </a>
+          </div>
         </div>
       `;
+
+      const copyBtn = document.getElementById("copyLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            copyBtn.textContent = "¡Enlace copiado!";
+            setTimeout(() => (copyBtn.textContent = "Copiar enlace"), 1800);
+          } catch {
+            prompt("Copia este enlace del ejemplar:", shareUrl);
+          }
+        });
+      }
+
       els.modalBackdrop.classList.add("open");
     }
 
@@ -994,7 +1353,7 @@
         allBooks = DEMO_BOOKS;
         populateAreaFilter(allBooks);
         applyUrlParams();
-        renderBooks();
+        renderBooks(true);
         return;
       }
 
@@ -1007,7 +1366,7 @@
         els.syncInfo.textContent = "Catálogo sincronizado";
         populateAreaFilter(allBooks);
         applyUrlParams();
-        renderBooks();
+        renderBooks(true);
       } catch (err) {
         console.error(err);
         els.resultsContainer.innerHTML = `
@@ -1020,15 +1379,17 @@
     }
 
     /* Eventos */
-    els.searchInput.addEventListener("input", renderBooks);
+    els.searchInput.addEventListener("input", () => renderBooks(true));
     els.clearSearch.addEventListener("click", () => {
       els.searchInput.value = "";
-      renderBooks();
+      renderBooks(true);
       els.searchInput.focus();
     });
-    els.areaFilter.addEventListener("change", renderBooks);
-    els.modalidadFilter.addEventListener("change", renderBooks);
-    els.estatusFilter.addEventListener("change", renderBooks);
+    els.areaFilter.addEventListener("change", () => renderBooks(true));
+    els.modalidadFilter.addEventListener("change", () => renderBooks(true));
+    els.estatusFilter.addEventListener("change", () => renderBooks(true));
+    els.sortFilter.addEventListener("change", () => renderBooks(true));
+    els.resetFiltersBtn.addEventListener("click", resetAllFilters);
     els.modalClose.addEventListener("click", closeModal);
     els.modalBackdrop.addEventListener("click", (e) => {
       if (e.target === els.modalBackdrop) closeModal();
