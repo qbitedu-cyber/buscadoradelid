@@ -249,9 +249,9 @@
       background: var(--bg-surface-hover);
     }
 
-    /* Cabecera visual / portada compacta */
+    /* Cabecera visual / portada */
     .cover-wrap {
-      height: 124px;
+      height: 165px;
       background: #080808;
       border-bottom: 1px solid var(--border-subtle);
       position: relative;
@@ -264,14 +264,16 @@
     .cover-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 6px;
+      background: radial-gradient(circle at center, #181818 0%, #060606 100%);
     }
 
-    /* Portada minimalista cuando no hay foto (sin duplicar título/autor) */
+    /* Portada minimalista cuando no hay foto */
     .typo-cover {
       width: 100%;
       height: 100%;
-      padding: 12px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -286,7 +288,7 @@
       right: 10px;
       bottom: -14px;
       font-family: var(--font-display);
-      font-size: 4.5rem;
+      font-size: 5rem;
       font-weight: 700;
       line-height: 1;
       color: rgba(234, 165, 2, 0.09);
@@ -584,9 +586,10 @@
     }
 
     .modal-cover {
-      width: 96px;
-      height: 136px;
-      object-fit: cover;
+      width: 105px;
+      height: 150px;
+      object-fit: contain;
+      padding: 4px;
       border-radius: 6px;
       border: 1px solid var(--border-subtle);
       flex-shrink: 0;
@@ -832,7 +835,6 @@
       ITEMS_PER_PAGE: 12
     };
 
-    /* Datos de respaldo únicamente si SHEET_CSV_URL está vacío */
     const DEMO_BOOKS = [
       {
         _index: 0,
@@ -894,6 +896,28 @@
         .replace(/'/g, "&#39;");
     }
 
+    /* Convierte automáticamente enlaces compartidos de Google Drive a imagen directa */
+    function resolveCoverSources(rawUrl, size = 600) {
+      const url = String(rawUrl || "").trim();
+      if (!/^https?:\/\//i.test(url)) return null;
+
+      if (url.includes("drive.google.com")) {
+        const match =
+          url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+          url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+        if (match && match[1]) {
+          const driveId = match[1];
+          return {
+            primary: `https://lh3.googleusercontent.com/d/${driveId}=w${size}`,
+            fallback: `https://drive.google.com/thumbnail?id=${driveId}&sz=w${size}`
+          };
+        }
+      }
+
+      return { primary: url, fallback: "" };
+    }
+
     function parseNumericPrice(book) {
       const mod = normalizeText(book.Modalidad);
       if (mod === "membresia" || mod === "estante libre") return null;
@@ -901,7 +925,7 @@
       return !isNaN(num) && num > 0 ? num : null;
     }
 
-    /* Parser CSV robusto (soporta comas, comillas y saltos de línea en reseñas) */
+    /* Parser CSV robusto */
     function parseCSV(text) {
       const clean = text.replace(/^\uFEFF/, "");
       const rows = [];
@@ -1056,7 +1080,6 @@
       return sorted;
     }
 
-    /* Genera secuencia compacta de páginas tipo Google: [1, '...', 4, 5, 6, '...', 18] */
     function getPaginationRange(current, total) {
       if (total <= 7) {
         return Array.from({ length: total }, (_, i) => i + 1);
@@ -1196,10 +1219,10 @@
           const safeStatus = escapeHtml(book.Estatus || "Disponible");
           const safeMod = escapeHtml(book.Modalidad || "Catálogo");
           const safeCond = escapeHtml(book.Estado_Fisico || "");
-          const hasCover = book.URL_Portada && /^https?:\/\//i.test(book.URL_Portada);
+          const coverSources = resolveCoverSources(book.URL_Portada, 600);
 
-          const coverBlock = hasCover
-            ? `<img src="${escapeHtml(book.URL_Portada)}" alt="Portada de ${safeTitle}" loading="lazy" data-fallback-id="${safeId}" />`
+          const coverBlock = coverSources
+            ? `<img src="${escapeHtml(coverSources.primary)}" data-fallback-src="${escapeHtml(coverSources.fallback)}" data-fallback-id="${safeId}" alt="Portada de ${safeTitle}" loading="lazy" referrerpolicy="no-referrer" />`
             : buildTypoCoverHtml(book);
 
           return `
@@ -1227,9 +1250,15 @@
 
       els.resultsContainer.innerHTML = `<div class="grid">${cardsHtml}</div>`;
 
-      /* Respaldo automático si falla alguna URL de imagen */
+      /* Respaldo en cascada: primero intenta URL alternativa de Drive, luego portada tipográfica */
       els.resultsContainer.querySelectorAll("img[data-fallback-id]").forEach((img) => {
         img.addEventListener("error", () => {
+          const altSrc = img.dataset.fallbackSrc;
+          if (altSrc && img.dataset.triedAlt !== "1") {
+            img.dataset.triedAlt = "1";
+            img.src = altSrc;
+            return;
+          }
           const found = allBooks.find((b) => (b.ID_Ejemplar || "SIN-ID") === img.dataset.fallbackId);
           if (found && img.parentElement) {
             const temp = document.createElement("div");
@@ -1261,12 +1290,16 @@
         `Hola ADELID Editorial, me interesa el ejemplar ${book.ID_Ejemplar} ("${book.Titulo}") en modalidad ${book.Modalidad}. ¿Sigue disponible?`
       );
       const waUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${msg}`;
-      const hasCover = book.URL_Portada && /^https?:\/\//i.test(book.URL_Portada);
+      const coverSources = resolveCoverSources(book.URL_Portada, 900);
       const shareUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(book.ID_Ejemplar || "")}`;
 
       els.modalContent.innerHTML = `
         <div class="modal-header-flex">
-          ${hasCover ? `<img class="modal-cover" src="${escapeHtml(book.URL_Portada)}" alt="Portada de ${escapeHtml(book.Titulo)}" onerror="this.style.display='none'" />` : ""}
+          ${
+            coverSources
+              ? `<img id="modalCoverImg" class="modal-cover" src="${escapeHtml(coverSources.primary)}" data-fallback-src="${escapeHtml(coverSources.fallback)}" alt="Portada de ${escapeHtml(book.Titulo)}" referrerpolicy="no-referrer" />`
+              : ""
+          }
           <div>
             <span class="id-badge">${escapeHtml(book.ID_Ejemplar)} • ${escapeHtml(book.Estatus || "Disponible")}</span>
             <h2 id="modalTitle">${escapeHtml(book.Titulo)}</h2>
@@ -1306,6 +1339,19 @@
         </div>
       `;
 
+      const modalImg = document.getElementById("modalCoverImg");
+      if (modalImg) {
+        modalImg.addEventListener("error", () => {
+          const altSrc = modalImg.dataset.fallbackSrc;
+          if (altSrc && modalImg.dataset.triedAlt !== "1") {
+            modalImg.dataset.triedAlt = "1";
+            modalImg.src = altSrc;
+          } else {
+            modalImg.style.display = "none";
+          }
+        });
+      }
+
       const copyBtn = document.getElementById("copyLinkBtn");
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
@@ -1326,7 +1372,6 @@
       els.modalBackdrop.classList.remove("open");
     }
 
-    /* Aplicar parámetros URL (?q=termino o ?id=ADE-0001) para Google Sites y QR */
     function applyUrlParams() {
       const params = new URLSearchParams(window.location.search);
       const q = params.get("q");
